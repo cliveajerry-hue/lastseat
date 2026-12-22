@@ -1,0 +1,2 @@
+# Force LF everywhere so scripts and Docker builds work in Linux.
+* text=auto eol=lf

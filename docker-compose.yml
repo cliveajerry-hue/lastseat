@@ -1,0 +1,56 @@
+# Code is copied into the image at build time (no bind mounts), so reads from /mnt/c never affect runs.
+x-app-env: &app-env
+  DATABASE_URL: postgresql+asyncpg://lastseat:${POSTGRES_PASSWORD:-lastseat}@postgres:5432/lastseat
+  REDIS_URL: redis://redis:6379/0
+
+x-depends: &depends
+  postgres:
+    condition: service_healthy
+  redis:
+    condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: lastseat
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lastseat}
+      POSTGRES_DB: lastseat
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lastseat -d lastseat"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build:
+      context: .
+      target: runtime
+    environment: *app-env
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on: *depends
+
+  test:
+    profiles: ["test"]
+    build:
+      context: .
+      target: test
+    environment: *app-env
+    depends_on: *depends
+
+volumes:
+  pgdata:
+  redisdata:
