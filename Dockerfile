@@ -14,4 +14,4 @@ COPY requirements-dev.txt .
 RUN pip install --no-cache-dir --root-user-action=ignore -r requirements-dev.txt
 COPY pyproject.toml .
 COPY tests ./tests
-CMD ["sh", "-c", "ruff check . && ruff format --check . && alembic upgrade head && pytest -q"]
+CMD ["sh", "-c", "ruff check . && ruff format --check . && pytest -q"]

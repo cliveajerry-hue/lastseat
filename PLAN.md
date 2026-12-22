@@ -15,10 +15,15 @@ Each phase is one session. A phase is done when its checks pass in CI and its wo
 
 ## Phase 1. Auth and roles
 
-- Users with argon2 password hashes
-- Login that returns a PyJWT token
-- Two roles. Organizers create events and seats. Customers book.
-- Tests for each role check
+- Users with argon2 password hashes and one of two roles, user or admin
+- Register, login, refresh and logout endpoints. Register can never set the role.
+- JWT access tokens that last 15 minutes, HS256 only
+- Refresh tokens that last 7 days, stored hashed in Postgres
+- Refresh token rotation. Each refresh gives a new token and kills the old one.
+- Reuse detection. If a used token comes back, the whole token family is revoked. Two refreshes at the same moment with the same token count as reuse.
+- A require_admin check, and a command that makes a registered user an admin: `docker compose exec app python -m app.make_admin EMAIL`
+- Tests use their own database, lastseat_test, and refuse to run if the name does not end in _test
+- Out of scope: login rate limiting. Nothing slows down password guessing, and the README must list this as an honest limit.
 
 ## Phase 2. Naive booking and k6
 

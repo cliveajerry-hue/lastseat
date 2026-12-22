@@ -2,6 +2,7 @@
 x-app-env: &app-env
   DATABASE_URL: postgresql+asyncpg://lastseat:${POSTGRES_PASSWORD:-lastseat}@postgres:5432/lastseat
   REDIS_URL: redis://redis:6379/0
+  JWT_SECRET: ${JWT_SECRET:-local-dev-only-secret-change-me-in-env}
 
 x-depends: &depends
   postgres:
@@ -48,7 +49,11 @@ services:
     build:
       context: .
       target: test
-    environment: *app-env
+    # tests/conftest.py drops and recreates this database on every run.
+    environment:
+      <<: *app-env
+      DATABASE_URL: postgresql+asyncpg://lastseat:${POSTGRES_PASSWORD:-lastseat}@postgres:5432/lastseat_test
+      REDIS_URL: redis://redis:6379/1
     depends_on: *depends
 
 volumes:
