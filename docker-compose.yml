@@ -3,6 +3,8 @@ x-app-env: &app-env
   DATABASE_URL: postgresql+asyncpg://lastseat:${POSTGRES_PASSWORD:-lastseat}@postgres:5432/lastseat
   REDIS_URL: redis://redis:6379/0
   JWT_SECRET: ${JWT_SECRET:-local-dev-only-secret-change-me-in-env}
+  BOOKING_STRATEGY: ${BOOKING_STRATEGY:-naive}
+  DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
 
 x-depends: &depends
   postgres:
@@ -54,6 +56,22 @@ services:
       <<: *app-env
       DATABASE_URL: postgresql+asyncpg://lastseat:${POSTGRES_PASSWORD:-lastseat}@postgres:5432/lastseat_test
       REDIS_URL: redis://redis:6379/1
+    depends_on: *depends
+
+  # Run it with ./bench.sh, which passes the commit hash. It drops and recreates lastseat_bench.
+  bench:
+    profiles: ["bench"]
+    build:
+      context: .
+      target: bench
+    environment:
+      <<: *app-env
+      DATABASE_URL: postgresql+asyncpg://lastseat:${POSTGRES_PASSWORD:-lastseat}@postgres:5432/lastseat_bench
+      REDIS_URL: redis://redis:6379/2
+      COMMIT: ${COMMIT:-}
+    # Only for the result file, which is written after the load test ends.
+    volumes:
+      - ./results:/code/results
     depends_on: *depends
 
 volumes:

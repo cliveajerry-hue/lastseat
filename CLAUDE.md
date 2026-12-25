@@ -7,6 +7,7 @@ Run every command from WSL Ubuntu in /mnt/c/Users/clive/lastseat.
 - Start the stack: `docker compose up -d --build`
 - Check health: `curl -s localhost:8000/health`
 - Run ruff, migrations and tests: `docker compose --profile test run --rm --build test`
+- Run one benchmark: `./bench.sh --users 200 --seats 10 --workers 4 --pool-size 10 --strategy naive --index off`. Commit first, or the result is marked -dirty.
 - Stop the stack: `docker compose down`
 - Wipe the database and Redis data: `docker compose down -v`
 - New migration: `docker compose --profile test run --rm --build -v ./migrations:/code/migrations test alembic revision -m "message"`

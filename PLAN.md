@@ -31,12 +31,15 @@ Each phase is one session. A phase is done when its checks pass in CI and its wo
 - A booking endpoint that reads then writes with no locking
 - A k6 script where many users book the same seat at once
 - Show and count the double bookings, with results saved to a committed file
+- A partial unique index allows one active booking per seat. It is always on in the app database. Only the benchmark drops it in lastseat_bench, and one test drops it for a moment in lastseat_test.
 
 ## Phase 3. Row locks, holds and idempotency
 
 - SELECT FOR UPDATE on the seat row
 - Seat holds that expire if the user does not confirm in time
 - Idempotency keys so a retried request does not book twice
+- Cancelling a booking
+- POST /bookings stays the endpoint that the benchmark measures
 - Rerun the same k6 script and save the results to a committed file
 
 ## Phase 4. Redis seat map cache
