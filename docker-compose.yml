@@ -3,7 +3,8 @@ x-app-env: &app-env
   DATABASE_URL: postgresql+asyncpg://lastseat:${POSTGRES_PASSWORD:-lastseat}@postgres:5432/lastseat
   REDIS_URL: redis://redis:6379/0
   JWT_SECRET: ${JWT_SECRET:-local-dev-only-secret-change-me-in-env}
-  BOOKING_STRATEGY: ${BOOKING_STRATEGY:-naive}
+  BOOKING_STRATEGY: ${BOOKING_STRATEGY:-locked}
+  HOLD_SECONDS: ${HOLD_SECONDS:-300}
   DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
 
 x-depends: &depends

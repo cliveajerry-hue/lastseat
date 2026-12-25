@@ -35,10 +35,16 @@ Each phase is one session. A phase is done when its checks pass in CI and its wo
 
 ## Phase 3. Row locks, holds and idempotency
 
-- SELECT FOR UPDATE on the seat row
-- Seat holds that expire if the user does not confirm in time
-- Idempotency keys so a retried request does not book twice
+- `BOOKING_STRATEGY=locked` is the default. It uses SELECT FOR UPDATE on the seat row. The naive code stays unchanged for comparison.
+- Lock order. In locked mode, every path that changes a seat locks the seat row first, then writes bookings or idempotency keys.
+- Seat holds that expire if the user does not confirm in time. `HOLD_SECONDS` sets how long they last, and only the database clock decides.
+- Idempotency keys on confirm, so a retried request does not book twice. Only successful confirms are stored, so a key can be tried again after a 409.
 - Cancelling a booking
+- The seat list shows held seats as well as taken seats
+- Honest limits that the README must list:
+  - No limit on holds per user. One user can hold many seats at once.
+  - No cleanup of old idempotency keys. The table only grows.
+  - Naive mode ignores holds, so it can book a seat that someone else is holding. It also writes the booking before it touches the seat row, so a confirm at the same moment can deadlock with it. Postgres then ends one of the two requests with an error 500.
 - POST /bookings stays the endpoint that the benchmark measures
 - Rerun the same k6 script and save the results to a committed file
 

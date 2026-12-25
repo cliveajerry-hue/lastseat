@@ -18,10 +18,13 @@ async def lifespan(app: FastAPI):
     app.state.jwt_secret = os.environ["JWT_SECRET"]
     if len(app.state.jwt_secret) < 32:
         raise RuntimeError("JWT_SECRET must be at least 32 characters")
-    strategy = os.environ.get("BOOKING_STRATEGY", "naive")
+    strategy = os.environ.get("BOOKING_STRATEGY", "locked")
     if strategy not in STRATEGIES:
         raise RuntimeError(f"BOOKING_STRATEGY must be one of {sorted(STRATEGIES)}")
     app.state.book = STRATEGIES[strategy]
+    app.state.hold_seconds = int(os.environ.get("HOLD_SECONDS", "300"))
+    if app.state.hold_seconds < 1:
+        raise RuntimeError("HOLD_SECONDS must be at least 1")
     pool_size = int(os.environ.get("DB_POOL_SIZE", "10"))
     app.state.engine = create_async_engine(
         os.environ["DATABASE_URL"],

@@ -33,6 +33,7 @@ def database():
 
 
 @pytest.fixture
-def client():
+def client(monkeypatch):
+    monkeypatch.delenv("BOOKING_STRATEGY", raising=False)  # test the default, not a local .env
     with TestClient(app) as client:
         yield client
