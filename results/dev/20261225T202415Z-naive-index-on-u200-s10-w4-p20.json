@@ -1,0 +1,45 @@
+{
+  "label": "DEV",
+  "started_at": "2026-12-25T20:24:15.155704+00:00",
+  "valid": true,
+  "problems": [],
+  "active_bookings": 10,
+  "double_booked_seats": 0,
+  "extra_bookings": 0,
+  "requests": 200,
+  "responses_by_status": {
+    "201": 10,
+    "409": 190
+  },
+  "errors": 0,
+  "timeouts": 0,
+  "latency_ms": {
+    "all": {
+      "count": 200,
+      "p50": 198.556968,
+      "p95": 234.88622289999998
+    },
+    "201": {
+      "count": 10,
+      "p50": 181.238204,
+      "p95": 208.63819824999996
+    },
+    "409": {
+      "count": 190,
+      "p50": 198.857146,
+      "p95": 235.52201189999997
+    }
+  },
+  "send_spread_ms": 58.449,
+  "settings": {
+    "users": 200,
+    "seats": 10,
+    "workers": 4,
+    "pool_size": 20,
+    "strategy": "naive",
+    "index": "on",
+    "max_connections": 100,
+    "commit": "efb2f0a18299cfad4bca86eb62c7f215deeafe45",
+    "k6_version": "k6 v2.4.0 (commit/dd9395906d, go1.27.3, linux/amd64)"
+  }
+}
