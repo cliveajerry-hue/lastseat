@@ -3,7 +3,7 @@ import http from 'k6/http';
 import { sleep } from 'k6';
 import { SharedArray } from 'k6/data';
 
-const users = new SharedArray('users', () => JSON.parse(open(__ENV.USERS_FILE)));
+const users = new SharedArray('users', () => JSON.parse(open(__ENV.SEED_FILE)).users);
 
 export const options = {
   scenarios: {

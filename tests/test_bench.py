@@ -61,3 +61,98 @@ def test_bad_runs_are_marked_invalid(bench, responses, active, users):
     result = bench.summarize(responses, {**DATABASE, "active_bookings": active}, users)
     assert not result["valid"] and result["problems"]
     assert result["errors"] == len(responses) - 3
+
+
+def seat_list_run(*extra, scenario="measure"):
+    """Two reads and one booking that is cancelled, plus any extra (name, status, X-Cache)."""
+    calls = [
+        ("reads", "200", "miss"),
+        ("reads", "200", "hit"),
+        ("bookings", "201", "cleared"),
+        ("cancels", "204", "cleared"),
+        *extra,
+    ]
+    responses = [
+        point(status, 500.0, time=f"2026-01-01T00:00:0{i}Z", name=name, scenario=scenario)
+        for i, (name, status, _) in enumerate(calls, start=1)
+    ]
+    cache = [
+        {"tags": {"name": name, "result": result, "scenario": scenario}}
+        for name, _, result in calls
+    ]
+    return responses, cache
+
+
+def seat_list_database(active):
+    return {"active_bookings": active, "double_booked_seats": 0, "extra_bookings": 0}
+
+
+def test_seat_list_run_reports_each_kind_and_leaves_out_the_warmup(bench):
+    warmup, warmup_cache = seat_list_run(("reads", "200", "hit"), scenario="warmup")
+    measured, cache = seat_list_run(("bookings", "409", "none"))
+    result = bench.summarize_seat_list(
+        warmup + measured, warmup_cache + cache, seat_list_database(active=0)
+    )
+    assert result["valid"] and result["errors"] == 0
+    assert result["whole_run_booked"] == result["whole_run_cancelled"] == 2
+    assert result["requests"] == 5
+    assert result["measured_seconds"] == 4.5  # sent at 0.5 s, last one ended at 5 s
+    assert result["requests_per_second"] == pytest.approx(5 / 4.5)
+    assert result["responses_by_status"]["bookings"] == {"201": 1, "409": 1}
+    assert result["latency_ms"]["reads"] == {"count": 2, "p50": 500.0, "p95": 500.0}
+    assert result["cache"]["hit_rate"] == 0.5
+    assert result["cache"]["clears_per_second"] == pytest.approx(2 / 4.5)
+
+
+@pytest.mark.parametrize(
+    ("extra", "active", "errors"),
+    [
+        ([], 1, 0),  # a booking in the database that no response explains
+        ([("bookings", "201", "cleared")], 0, 0),  # a 201 without a booking
+        ([("reads", "500", "none")], 0, 1),
+        ([("bookings", "0", "none")], 0, 1),
+        ([("cancels", "409", "none")], 0, 1),
+    ],
+)
+def test_bad_seat_list_runs_are_marked_invalid(bench, extra, active, errors):
+    result = bench.summarize_seat_list(*seat_list_run(*extra), seat_list_database(active))
+    assert not result["valid"] and result["problems"]
+    assert result["errors"] == errors
+
+
+def test_an_error_in_the_warmup_makes_the_run_invalid(bench):
+    warmup, warmup_cache = seat_list_run(("reads", "500", "none"), scenario="warmup")
+    measured, cache = seat_list_run()
+    result = bench.summarize_seat_list(
+        warmup + measured, warmup_cache + cache, seat_list_database(active=0)
+    )
+    assert not result["valid"] and result["errors"] == 1
+
+
+@pytest.mark.parametrize(
+    ("argv", "cache", "percent"),
+    [
+        ([], "off", None),
+        (["--scenario", "seat-list"], "off", 5),
+        (["--scenario", "seat-list", "--cache", "on", "--booking-percent", "1"], "on", 1),
+    ],
+)
+def test_cache_and_mix_options(bench, monkeypatch, argv, cache, percent):
+    monkeypatch.setattr(sys, "argv", ["bench", *argv])
+    args = bench.parse_args()
+    assert (args.seat_cache, args.booking_percent) == (cache, percent)
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["--cache", "on"],  # the flash sale always runs with the cache off
+        ["--booking-percent", "5"],
+        ["--scenario", "seat-list", "--booking-percent", "0"],
+        ["--scenario", "seat-list", "--booking-percent", "100"],
+    ],
+)
+def test_refuses_options_that_do_not_fit_the_scenario(bench, monkeypatch, argv):
+    monkeypatch.setattr(sys, "argv", ["bench", *argv])
+    with pytest.raises(SystemExit):
+        bench.parse_args()

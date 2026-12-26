@@ -9,6 +9,7 @@ from sqlalchemy import make_url, text
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from app.main import app
+from bench.clear_redis import clear_redis
 
 DB_URL = make_url(os.environ["DATABASE_URL"])
 # Runs on import, before any fixture can touch a database. The one below drops it.
@@ -32,8 +33,15 @@ def database():
     command.upgrade(Config("alembic.ini"), "head")
 
 
+@pytest.fixture(autouse=True)
+def empty_redis():
+    clear_redis(os.environ["REDIS_URL"])
+
+
 @pytest.fixture
 def client(monkeypatch):
-    monkeypatch.delenv("BOOKING_STRATEGY", raising=False)  # test the default, not a local .env
+    # Test the defaults, not a local .env.
+    monkeypatch.delenv("BOOKING_STRATEGY", raising=False)
+    monkeypatch.delenv("SEAT_CACHE", raising=False)
     with TestClient(app) as client:
         yield client

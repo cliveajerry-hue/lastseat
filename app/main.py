@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import create_async_engine
 from app.auth import router as auth_router
 from app.bookings import STRATEGIES
 from app.bookings import router as bookings_router
+from app.seat_cache import SeatCache
 
 
 @asynccontextmanager
@@ -25,6 +26,10 @@ async def lifespan(app: FastAPI):
     app.state.hold_seconds = int(os.environ.get("HOLD_SECONDS", "300"))
     if app.state.hold_seconds < 1:
         raise RuntimeError("HOLD_SECONDS must be at least 1")
+    seat_cache = os.environ.get("SEAT_CACHE", "on")
+    if seat_cache not in ("on", "off"):
+        raise RuntimeError("SEAT_CACHE must be on or off")
+    app.state.seat_cache = SeatCache(os.environ["REDIS_URL"]) if seat_cache == "on" else None
     pool_size = int(os.environ.get("DB_POOL_SIZE", "10"))
     app.state.engine = create_async_engine(
         os.environ["DATABASE_URL"],
@@ -41,6 +46,8 @@ async def lifespan(app: FastAPI):
         os.environ["REDIS_URL"], socket_connect_timeout=2, socket_timeout=2
     )
     yield
+    if app.state.seat_cache:
+        await app.state.seat_cache.redis.aclose()
     await app.state.redis.aclose()
     await app.state.engine.dispose()
 

@@ -8,6 +8,7 @@ Run every command from WSL Ubuntu in /mnt/c/Users/clive/lastseat.
 - Check health: `curl -s localhost:8000/health`
 - Run ruff, migrations and tests: `docker compose --profile test run --rm --build test`
 - Run one benchmark: `./bench.sh --users 200 --seats 10 --workers 4 --pool-size 10 --strategy naive --index off`. Commit first, or the result is marked -dirty.
+- Compare the seat list cache: `./bench.sh --scenario seat-list --users 50 --seats 500 --strategy locked --index on --booking-percent 5 --cache on`, then the same with `--cache off`
 - Stop the stack: `docker compose down`
 - Wipe the database and Redis data: `docker compose down -v`
 - New migration: `docker compose --profile test run --rm --build -v ./migrations:/code/migrations test alembic revision -m "message"`

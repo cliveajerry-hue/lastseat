@@ -1,12 +1,13 @@
 from datetime import datetime
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Request
-from pydantic import BaseModel, Field
+from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response
+from pydantic import BaseModel, Field, TypeAdapter
 from sqlalchemy import Row, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncConnection
 
+from app import seat_cache
 from app.auth import get_current_user, require_admin
 
 ONE_ACTIVE_INDEX = "bookings_one_active_per_seat"
@@ -32,6 +33,9 @@ class SeatOut(BaseModel):
     number: int
     taken: bool
     held: bool
+
+
+SEAT_LIST = TypeAdapter(list[SeatOut])
 
 
 class HoldOut(BaseModel):
@@ -89,7 +93,7 @@ async def lock_seat(conn: AsyncConnection, seat_id: int) -> Row:
     Lock order: every path that changes a seat calls this before it writes any other row.
     """
     result = await conn.execute(
-        text("SELECT taken, held_by, held_until FROM seats WHERE id = :id FOR UPDATE"),
+        text("SELECT event_id, taken, held_by, held_until FROM seats WHERE id = :id FOR UPDATE"),
         {"id": seat_id},
     )
     seat = result.one_or_none()
@@ -130,6 +134,12 @@ async def book_locked(conn: AsyncConnection, seat_id: int, user_id: int) -> int:
     return await insert_booking(conn, seat_id, user_id)
 
 
+async def clear_seat_list(request: Request, response: Response, event_id: int) -> None:
+    """Only call this after the commit. A reader could save the old list again before it."""
+    if request.app.state.seat_cache:
+        response.headers["X-Cache"] = await request.app.state.seat_cache.clear(event_id)
+
+
 # BOOKING_STRATEGY picks one of these. Each runs inside the transaction opened by create_booking.
 STRATEGIES = {"naive": book_naive, "locked": book_locked}
 
@@ -141,39 +151,68 @@ async def create_event(body: EventIn, request: Request) -> EventOut:
     return EventOut(id=event_id, name=body.name, seats=body.seats)
 
 
-@router.get("/events/{event_id}/seats", dependencies=[Depends(get_current_user)])
-async def list_seats(event_id: Id, request: Request) -> list[SeatOut]:
-    async with request.app.state.engine.connect() as conn:
-        result = await conn.execute(
-            text(
-                "SELECT id, number, taken, coalesce(held_until > clock_timestamp(), false) AS held"
-                " FROM seats WHERE event_id = :id ORDER BY number"
-            ),
-            {"id": event_id},
+@router.get(
+    "/events/{event_id}/seats",
+    dependencies=[Depends(get_current_user)],
+    response_model=list[SeatOut],
+)
+async def list_seats(event_id: Id, request: Request) -> Response:
+    cache = request.app.state.seat_cache
+    status, body = await cache.get(event_id) if cache else ("off", None)
+    if body is None:
+        async with request.app.state.engine.connect() as conn:
+            if cache:
+                # now() is when this transaction began, so it is never later than the read below.
+                read_at = await conn.scalar(text("SELECT now()"))
+            result = await conn.execute(
+                text(
+                    "SELECT id, number, taken, held_until,"
+                    " coalesce(held_until > clock_timestamp(), false) AS held"
+                    " FROM seats WHERE event_id = :id ORDER BY number"
+                ),
+                {"id": event_id},
+            )
+            rows = result.all()
+        if not rows:  # every event has at least one seat
+            raise HTTPException(404, "Event not found")
+        body = SEAT_LIST.dump_json(
+            [SeatOut(id=r.id, number=r.number, taken=r.taken, held=r.held) for r in rows]
         )
-        seats = [SeatOut(id=r.id, number=r.number, taken=r.taken, held=r.held) for r in result]
-    if not seats:  # every event has at least one seat
-        raise HTTPException(404, "Event not found")
-    return seats
+        if cache:
+            holds_end = [r.held_until for r in rows if r.held]
+            await cache.save(event_id, body, min([read_at + seat_cache.SEAT_CACHE_TTL, *holds_end]))
+    return Response(body, media_type="application/json", headers={"X-Cache": status})
 
 
 @router.post("/bookings", status_code=201)
 async def create_booking(
-    body: BookingIn, request: Request, user: Annotated[Row, Depends(get_current_user)]
+    body: BookingIn,
+    request: Request,
+    response: Response,
+    user: Annotated[Row, Depends(get_current_user)],
 ) -> BookingOut:
+    event_id = None
     try:
         async with request.app.state.engine.begin() as conn:
             booking_id = await request.app.state.book(conn, body.seat_id, user.id)
+            if request.app.state.seat_cache:
+                event_id = await conn.scalar(
+                    text("SELECT event_id FROM seats WHERE id = :id"), {"id": body.seat_id}
+                )
     except IntegrityError as exc:
         if ONE_ACTIVE_INDEX not in str(exc.orig):
             raise
         raise HTTPException(409, "Seat already taken") from exc
+    await clear_seat_list(request, response, event_id)
     return BookingOut(id=booking_id, seat_id=body.seat_id, user_id=user.id)
 
 
 @router.post("/seats/{seat_id}/hold", status_code=201)
 async def hold_seat(
-    seat_id: Id, request: Request, user: Annotated[Row, Depends(get_current_user)]
+    seat_id: Id,
+    request: Request,
+    response: Response,
+    user: Annotated[Row, Depends(get_current_user)],
 ) -> HoldOut:
     async with request.app.state.engine.begin() as conn:
         seat = await lock_seat(conn, seat_id)
@@ -192,6 +231,7 @@ async def hold_seat(
                 ),
                 {"user_id": user.id, "seconds": request.app.state.hold_seconds, "id": seat_id},
             )
+    await clear_seat_list(request, response, seat.event_id)
     return HoldOut(seat_id=seat_id, held_until=held_until)
 
 
@@ -200,6 +240,7 @@ async def confirm_hold(
     seat_id: Id,
     idempotency_key: Annotated[str, Header(min_length=1, max_length=255)],
     request: Request,
+    response: Response,
     user: Annotated[Row, Depends(get_current_user)],
 ) -> BookingOut:
     key_reused = HTTPException(422, "Idempotency-Key was already used for another seat")
@@ -240,12 +281,16 @@ async def confirm_hold(
         # The same key confirmed another seat after the check above. Raising undoes this booking.
         if result.rowcount == 0:
             raise key_reused
+    await clear_seat_list(request, response, seat.event_id)
     return BookingOut(id=booking_id, seat_id=seat_id, user_id=user.id)
 
 
 @router.delete("/bookings/{booking_id}", status_code=204)
 async def cancel_booking(
-    booking_id: Id, request: Request, user: Annotated[Row, Depends(get_current_user)]
+    booking_id: Id,
+    request: Request,
+    response: Response,
+    user: Annotated[Row, Depends(get_current_user)],
 ) -> None:
     async with request.app.state.engine.begin() as conn:
         # seat_id never changes, so it is safe to read before locking.
@@ -255,7 +300,7 @@ async def cancel_booking(
         )
         if seat_id is None:
             raise HTTPException(404, "Booking not found")
-        await lock_seat(conn, seat_id)
+        seat = await lock_seat(conn, seat_id)
         result = await conn.execute(
             text("UPDATE bookings SET status = 'cancelled' WHERE id = :id AND status = 'active'"),
             {"id": booking_id},
@@ -265,3 +310,4 @@ async def cancel_booking(
             await conn.execute(
                 text("UPDATE seats SET taken = false WHERE id = :id"), {"id": seat_id}
             )
+    await clear_seat_list(request, response, seat.event_id)

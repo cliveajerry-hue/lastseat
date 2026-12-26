@@ -50,9 +50,16 @@ Each phase is one session. A phase is done when its checks pass in CI and its wo
 
 ## Phase 4. Redis seat map cache
 
-- Cache the seat map in Redis
-- Keep the cache correct when seats are held, booked or released
-- Measure read speed with and without the cache
+- Cache the seat list of each event in Redis. `SEAT_CACHE` turns it on or off, and on is the default.
+- The list is only for display. Postgres decides every booking, and no booking code reads Redis.
+- Clear the list after a booking, hold, confirm or cancel commits. A failed write clears nothing.
+- A cached list lives for 1 second, or until the earliest live hold ends if that is sooner. The time counts from just before Postgres reads the list, so an old list is gone at most 1 second after the write it missed.
+- If Redis is down or slow, a cache call gives up after 100 ms and that worker skips Redis for 1 second
+- Measure read speed with and without the cache, with 5% and with 1% bookings. Both mixes are reported whatever they show.
+- The flash sale benchmark always runs with the cache off
+- Honest limits that the README must list:
+  - The lifetime of a cached list relies on the Postgres and Redis clocks agreeing. They do on one machine, but two servers can drift apart.
+  - Nothing stops many readers from missing at once after a clear. Each of them then reads the list from Postgres.
 
 ## Phase 5. Frozen final measurements
 
