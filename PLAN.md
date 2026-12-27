@@ -11,7 +11,7 @@ Each phase is one session. A phase is done when its checks pass in CI and its wo
 - Alembic with an empty first migration
 - pytest against real Postgres and Redis, plus ruff
 - GitHub Actions running ruff and pytest with Postgres and Redis service containers
-- Private GitHub repo
+- GitHub repo, private until the project is finished
 
 ## Phase 1. Auth and roles
 
@@ -31,7 +31,7 @@ Each phase is one session. A phase is done when its checks pass in CI and its wo
 - A booking endpoint that reads then writes with no locking
 - A k6 script where many users book the same seat at once
 - Show and count the double bookings, with results saved to a committed file
-- A partial unique index allows one active booking per seat. It is always on in the app database. Only the benchmark drops it in lastseat_bench, and one test drops it for a moment in lastseat_test.
+- A partial unique index allows one active booking per seat. It is always on in the app database. Only the benchmark drops it in lastseat_bench, and four tests drop it for a moment in lastseat_test.
 
 ## Phase 3. Row locks, holds and idempotency
 
@@ -63,12 +63,16 @@ Each phase is one session. A phase is done when its checks pass in CI and its wo
 
 ## Phase 5. Frozen final measurements
 
-- Fix the versions, settings and machine state for every run
-- Run every k6 scenario again and commit the raw results
-- Every number in the README must come from these files
+- docs/benchmark-plan.md fixes the setups, settings and rules. It is committed together with the code before the first final run.
+- `./final.sh` runs the whole session once, 10 rounds of 7 setups. It saves the versions and machine details in results/final/machine.json.
+- Commit the raw results in results/final/
+- bench/facts.py turns them into results/facts.json, and a test calculates it again
+- Every number in the README must come from results/facts.json
 
 ## Phase 6. README and release
 
 - README that tells the story with the measured numbers
 - How to run it in a few commands
-- Tag a release
+- MIT license
+- Check the files and the git history before the repo goes public
+- Make the repo public and tag a release
