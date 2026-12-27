@@ -79,6 +79,7 @@ sequenceDiagram
 
 - One laptop, with k6 on the same machine as everything else. The numbers compare setups. They do not show what a server could do.
 - With no protection more bookings are accepted, so those response times cover a different mix of requests.
+- With no double bookings, each run has only 10 accepted bookings, so that p95 is close to the slowest one.
 - The flash sale measured the index and the lock one at a time, never together.
 - No payments, and not deployed.
 - No login rate limiting. Nothing slows down password guessing.

@@ -2,7 +2,7 @@
 
 ## How to run things
 
-Run every command from WSL Ubuntu in /mnt/c/Users/clive/lastseat.
+Run every command from the project folder in WSL.
 
 - Start the stack: `docker compose up -d --build`
 - Check health: `curl -s localhost:8000/health`
@@ -18,11 +18,6 @@ Python is 3.12 everywhere. That covers the Dockerfile, CI and local tests. Depen
 
 Code is copied into the Docker image. Never bind mount the project folder from /mnt/c for a measured run, because slow file reads could change the numbers. Postgres and Redis data live in Docker volumes.
 
-## Git
-
-- Every commit is authored by Clive Jerry <cliveajerry@gmail.com>
-- No Claude co-author lines or AI attribution in commits
-
 ## Results
 
 - Every number you report must come from a committed results file
@@ -33,8 +28,3 @@ Code is copied into the Docker image. Never bind mount the project folder from /
 
 - Use plain language in all docs
 - No em dashes and no semicolons in docs
-
-## Sessions
-
-- One phase per session. Stop when the phase is done.
-- End every reply with DONE, STILL RUNNING or PAUSED, plus what the user should send back

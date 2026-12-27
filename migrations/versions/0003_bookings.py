@@ -42,7 +42,7 @@ def upgrade() -> None:
         ),
         sa.CheckConstraint("status IN ('active', 'cancelled')", name="bookings_status_check"),
     )
-    # The safety net. Only the benchmark and one test may drop it, in their own databases.
+    # The safety net. Only the benchmark and four tests may drop it, in their own databases.
     op.create_index(
         "bookings_one_active_per_seat",
         "bookings",
