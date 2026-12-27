@@ -55,6 +55,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--booking-percent", type=int, help="seat-list only, the rest are reads (default 5)"
     )
+    parser.set_defaults(label="DEV")
+    parser.add_argument(
+        "--final", dest="label", action="store_const", const="FINAL", help="needs a clean commit"
+    )
+    parser.add_argument(
+        "--trial", dest="label", action="store_const", const="TRIAL", help="short, to throw away"
+    )
     args = parser.parse_args()
     if min(args.users, args.seats, args.workers, args.pool_size) < 1:
         parser.error("users, seats, workers and pool size must be at least 1")
@@ -67,6 +74,13 @@ def parse_args() -> argparse.Namespace:
     if not 1 <= args.booking_percent <= 99:
         parser.error("booking percent must be from 1 to 99")
     return args
+
+
+def check_commit(label: str, commit: str | None) -> None:
+    if not commit:
+        raise SystemExit("COMMIT is not set. Run ./bench.sh instead.")
+    if label == "FINAL" and commit.endswith("-dirty"):
+        raise SystemExit("Refusing to run: a FINAL result needs a clean commit")
 
 
 def check_connections(wanted: int, free: int) -> None:
@@ -284,8 +298,8 @@ def summarize_seat_list(responses: list[dict], cache_points: list[dict], databas
 async def main() -> None:
     args = parse_args()
     commit = os.environ.get("COMMIT")
-    if not commit:
-        raise SystemExit("COMMIT is not set. Run ./bench.sh instead.")
+    check_commit(args.label, commit)
+    warmup, measure = (1, 3) if args.label == "TRIAL" else (WARMUP_SECONDS, MEASURE_SECONDS)
     k6_version = subprocess.run(["k6", "version"], check=True, capture_output=True, text=True)
     connections = args.workers * args.pool_size
     max_connections = await recreate_database(connections)
@@ -317,8 +331,8 @@ async def main() -> None:
                     ["k6", "run", "--quiet", "--no-usage-report", "--out", f"json={k6_output}"]
                     + ["-e", f"SEED_FILE={seed_file}", "-e", f"BASE_URL={BASE_URL}"]
                     + ["-e", f"BOOKING_PERCENT={args.booking_percent}"]
-                    + ["-e", f"WARMUP_SECONDS={WARMUP_SECONDS}"]
-                    + ["-e", f"MEASURE_SECONDS={MEASURE_SECONDS}"]
+                    + ["-e", f"WARMUP_SECONDS={warmup}"]
+                    + ["-e", f"MEASURE_SECONDS={measure}"]
                     + [SCRIPTS[args.scenario]],
                     check=True,
                 )
@@ -331,19 +345,20 @@ async def main() -> None:
     await engine.dispose()
 
     settings = vars(args)
+    label = settings.pop("label")
     if args.scenario == "seat-list":
         summary = summarize_seat_list(responses, cache_points, database)
         settings |= {
             "seat_cache_ttl_seconds": SEAT_CACHE_TTL.total_seconds(),
-            "warmup_seconds": WARMUP_SECONDS,
-            "measure_seconds": MEASURE_SECONDS,
+            "warmup_seconds": warmup,
+            "measure_seconds": measure,
         }
         kind = f"seat-list-cache-{args.seat_cache}-b{args.booking_percent}"
     else:
         summary = summarize(responses, database, args.users)
         kind = f"{args.strategy}-index-{args.index}"
     result = {
-        "label": "DEV",
+        "label": label,
         "started_at": started_at.isoformat(),
         **summary,
         "settings": {
@@ -357,7 +372,7 @@ async def main() -> None:
         f"{started_at:%Y%m%dT%H%M%SZ}-{kind}"
         f"-u{args.users}-s{args.seats}-w{args.workers}-p{args.pool_size}.json"
     )
-    path = Path("results/dev", name)
+    path = Path("results", label.lower(), name)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, indent=2) + "\n")
     print(path.read_text(), f"Saved {path}", sep="")

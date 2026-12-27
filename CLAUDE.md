@@ -9,6 +9,7 @@ Run every command from WSL Ubuntu in /mnt/c/Users/clive/lastseat.
 - Run ruff, migrations and tests: `docker compose --profile test run --rm --build test`
 - Run one benchmark: `./bench.sh --users 200 --seats 10 --workers 4 --pool-size 10 --strategy naive --index off`. Commit first, or the result is marked -dirty.
 - Compare the seat list cache: `./bench.sh --scenario seat-list --users 50 --seats 500 --strategy locked --index on --booking-percent 5 --cache on`, then the same with `--cache off`
+- Run the whole final session: `./final.sh`. It needs a clean commit and runs once. `./final.sh --trial` is a short test of it with a throwaway label. The rules are in docs/benchmark-plan.md.
 - Stop the stack: `docker compose down`
 - Wipe the database and Redis data: `docker compose down -v`
 - New migration: `docker compose --profile test run --rm --build -v ./migrations:/code/migrations test alembic revision -m "message"`

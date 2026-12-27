@@ -20,4 +20,5 @@ RUN pip install --no-cache-dir --root-user-action=ignore -r requirements-dev.txt
 COPY pyproject.toml .
 COPY bench ./bench
 COPY tests ./tests
+COPY results ./results
 CMD ["sh", "-c", "ruff check . && ruff format --check . && pytest -q"]

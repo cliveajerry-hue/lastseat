@@ -38,6 +38,23 @@ def test_refuses_more_connections_than_postgres_allows(bench):
         bench.check_connections(wanted=97, free=96)
 
 
+def test_only_a_final_run_needs_a_clean_commit(bench):
+    bench.check_commit("DEV", "abc-dirty")
+    bench.check_commit("FINAL", "abc")
+    with pytest.raises(SystemExit, match="clean commit"):
+        bench.check_commit("FINAL", "abc-dirty")
+    with pytest.raises(SystemExit, match="COMMIT is not set"):
+        bench.check_commit("DEV", None)
+
+
+@pytest.mark.parametrize(
+    ("argv", "label"), [([], "DEV"), (["--final"], "FINAL"), (["--trial"], "TRIAL")]
+)
+def test_label_options(bench, monkeypatch, argv, label):
+    monkeypatch.setattr(sys, "argv", ["bench", *argv])
+    assert bench.parse_args().label == label
+
+
 def test_valid_run_splits_latency_by_status(bench):
     result = bench.summarize(GOOD, DATABASE, users=3)
     assert result["valid"] and result["problems"] == []
