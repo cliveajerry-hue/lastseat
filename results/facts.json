@@ -1,0 +1,1348 @@
+{
+  "session": {
+    "sources": [
+      "results/final/session.jsonl"
+    ],
+    "runs": 70,
+    "invalid_runs": [],
+    "runs_started_while_busy": 0,
+    "runs_not_plugged_in": 0
+  },
+  "setups": {
+    "naive-index-off": {
+      "rounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "sources": [
+        "results/final/20261227T012510Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012556Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012615Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012633Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012719Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012738Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012756Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012850Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012909Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012927Z-naive-index-off-u200-s10-w4-p20.json"
+      ],
+      "numbers": {
+        "double_booked_seats": {
+          "median": 9.0,
+          "min": 6,
+          "max": 10,
+          "by_round": [
+            7,
+            8,
+            9,
+            10,
+            10,
+            10,
+            9,
+            10,
+            9,
+            6
+          ]
+        },
+        "extra_bookings": {
+          "median": 23.5,
+          "min": 15,
+          "max": 34,
+          "by_round": [
+            16,
+            23,
+            27,
+            29,
+            15,
+            24,
+            26,
+            34,
+            23,
+            16
+          ]
+        },
+        "successful_bookings": {
+          "median": 33.5,
+          "min": 25,
+          "max": 44,
+          "by_round": [
+            26,
+            33,
+            37,
+            39,
+            25,
+            34,
+            36,
+            44,
+            33,
+            26
+          ]
+        },
+        "p50_201_ms": {
+          "median": 102.417513,
+          "min": 90.879231,
+          "max": 115.5617535,
+          "by_round": [
+            90.879231,
+            106.984242,
+            106.336495,
+            96.026056,
+            93.146791,
+            115.5617535,
+            106.7707015,
+            109.311222,
+            98.498531,
+            98.34654900000001
+          ]
+        },
+        "p95_201_ms": {
+          "median": 119.79237219999999,
+          "min": 102.5419,
+          "max": 134.9885982,
+          "by_round": [
+            102.71008275,
+            119.6876892,
+            119.8970552,
+            118.8269265,
+            102.5419,
+            126.9576462,
+            126.576967,
+            134.9885982,
+            120.867239,
+            117.08720325
+          ]
+        },
+        "p50_409_ms": {
+          "median": 118.91291275,
+          "min": 106.852198,
+          "max": 140.92350399999998,
+          "by_round": [
+            108.7416255,
+            124.919964,
+            132.073531,
+            112.490804,
+            106.852198,
+            129.980839,
+            140.92350399999998,
+            122.199515,
+            115.123805,
+            115.62631049999999
+          ]
+        },
+        "p95_409_ms": {
+          "median": 136.48209705,
+          "min": 127.007708,
+          "max": 159.9062871,
+          "by_round": [
+            128.6561342,
+            159.9062871,
+            143.5041324,
+            127.007708,
+            131.3924066,
+            145.78794725,
+            153.24728425,
+            141.5717875,
+            127.1824559,
+            127.71026889999999
+          ]
+        }
+      }
+    },
+    "naive-index-on": {
+      "rounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "sources": [
+        "results/final/20261227T012519Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012538Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012624Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012642Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012701Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012747Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012806Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012831Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012918Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012936Z-naive-index-on-u200-s10-w4-p20.json"
+      ],
+      "numbers": {
+        "double_booked_seats": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0,
+          "by_round": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "extra_bookings": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0,
+          "by_round": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "successful_bookings": {
+          "median": 10.0,
+          "min": 10,
+          "max": 10,
+          "by_round": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        "p50_201_ms": {
+          "median": 87.98184775000001,
+          "min": 67.637939,
+          "max": 120.221911,
+          "by_round": [
+            84.3206805,
+            98.146699,
+            86.405003,
+            94.656615,
+            86.7609565,
+            95.865454,
+            120.221911,
+            85.0186325,
+            67.637939,
+            89.20273900000001
+          ]
+        },
+        "p95_201_ms": {
+          "median": 100.75676764999999,
+          "min": 94.5527528,
+          "max": 124.49067025,
+          "by_round": [
+            101.18573469999998,
+            108.85559105,
+            97.55643380000001,
+            102.56637395,
+            94.5527528,
+            96.98215195,
+            124.49067025,
+            97.20838494999998,
+            105.82530594999999,
+            100.32780059999999
+          ]
+        },
+        "p50_409_ms": {
+          "median": 114.2630595,
+          "min": 100.9931945,
+          "max": 147.196839,
+          "by_round": [
+            113.87696,
+            115.546506,
+            123.94128599999999,
+            114.649159,
+            100.9931945,
+            106.722937,
+            147.196839,
+            118.861534,
+            103.2894705,
+            109.121519
+          ]
+        },
+        "p95_409_ms": {
+          "median": 129.703980275,
+          "min": 118.02162099999998,
+          "max": 159.78484805,
+          "by_round": [
+            131.28925765,
+            128.67581965,
+            142.31647619999998,
+            130.7321409,
+            119.86129624999998,
+            118.02162099999998,
+            159.78484805,
+            135.626294,
+            123.24574795,
+            121.49275525
+          ]
+        }
+      }
+    },
+    "locked-index-off": {
+      "rounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "sources": [
+        "results/final/20261227T012528Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012547Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012605Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012651Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012710Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012728Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012822Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012841Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012859Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012945Z-locked-index-off-u200-s10-w4-p20.json"
+      ],
+      "numbers": {
+        "double_booked_seats": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0,
+          "by_round": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "extra_bookings": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0,
+          "by_round": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "successful_bookings": {
+          "median": 10.0,
+          "min": 10,
+          "max": 10,
+          "by_round": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        "p50_201_ms": {
+          "median": 88.59197225,
+          "min": 47.399883,
+          "max": 94.15997899999999,
+          "by_round": [
+            91.5042855,
+            78.337492,
+            84.6568525,
+            47.399883,
+            93.7443995,
+            77.884211,
+            92.7201175,
+            94.15997899999999,
+            86.93184450000001,
+            90.2521
+          ]
+        },
+        "p95_201_ms": {
+          "median": 100.8988424,
+          "min": 77.86999574999999,
+          "max": 109.59370779999999,
+          "by_round": [
+            102.01256260000001,
+            85.72855599999998,
+            99.78512219999999,
+            77.86999574999999,
+            106.0841355,
+            93.29606725,
+            104.8069893,
+            97.5359737,
+            103.19515454999998,
+            109.59370779999999
+          ]
+        },
+        "p50_409_ms": {
+          "median": 112.4889505,
+          "min": 80.874084,
+          "max": 133.141529,
+          "by_round": [
+            133.141529,
+            107.460305,
+            112.91109349999999,
+            80.874084,
+            109.332794,
+            112.06680750000001,
+            130.13014149999998,
+            113.54336,
+            107.863454,
+            117.55160649999999
+          ]
+        },
+        "p95_409_ms": {
+          "median": 128.849604975,
+          "min": 110.68670669999999,
+          "max": 147.2551246,
+          "by_round": [
+            147.1034984,
+            125.46995779999999,
+            125.2940534,
+            110.68670669999999,
+            126.53969144999999,
+            126.64988819999999,
+            147.2551246,
+            134.4767549499999,
+            131.37145339999998,
+            131.04932175000002
+          ]
+        }
+      }
+    },
+    "seat-list-cache-on-b5": {
+      "rounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "sources": [
+        "results/final/20261227T012954Z-seat-list-cache-on-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T013342Z-seat-list-cache-on-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T013519Z-seat-list-cache-on-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T013656Z-seat-list-cache-on-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T013834Z-seat-list-cache-on-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T014222Z-seat-list-cache-on-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T014359Z-seat-list-cache-on-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T014536Z-seat-list-cache-on-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T014714Z-seat-list-cache-on-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T015101Z-seat-list-cache-on-b5-u50-s500-w4-p10.json"
+      ],
+      "numbers": {
+        "p50_reads_ms": {
+          "median": 31.183839,
+          "min": 24.462909500000002,
+          "max": 32.1505765,
+          "by_round": [
+            24.462909500000002,
+            31.667763,
+            31.884469,
+            29.421362,
+            30.999598,
+            32.1505765,
+            30.3893895,
+            31.817398500000003,
+            31.36808,
+            29.186328500000002
+          ]
+        },
+        "p95_reads_ms": {
+          "median": 83.62186,
+          "min": 75.6498166,
+          "max": 88.383751,
+          "by_round": [
+            75.6498166,
+            79.8974684499999,
+            84.173089,
+            83.070631,
+            86.59777369999999,
+            79.70610169999999,
+            82.67591494999995,
+            84.50474825,
+            84.17606400000001,
+            88.383751
+          ]
+        },
+        "p50_bookings_ms": {
+          "median": 52.838578749999996,
+          "min": 44.895401,
+          "max": 54.865295,
+          "by_round": [
+            44.895401,
+            52.5538855,
+            49.136519,
+            54.865295,
+            53.123272,
+            53.150952,
+            54.656451,
+            50.762855,
+            51.891066,
+            53.4762915
+          ]
+        },
+        "p95_bookings_ms": {
+          "median": 95.48111574999997,
+          "min": 87.61024229999998,
+          "max": 100.656845,
+          "by_round": [
+            87.61024229999998,
+            92.82714575,
+            94.24313939999995,
+            91.84601950000001,
+            99.04744239999991,
+            92.06472679999997,
+            100.656845,
+            98.4035979,
+            96.7190921,
+            100.6191648
+          ]
+        },
+        "requests_per_second": {
+          "median": 1266.5952701375995,
+          "min": 1229.3411936467837,
+          "max": 1524.0224278780033,
+          "by_round": [
+            1524.0224278780033,
+            1255.473012944592,
+            1260.4599788111773,
+            1302.8290914776273,
+            1244.6275669509275,
+            1229.3411936467837,
+            1266.8402675604182,
+            1266.350272714781,
+            1267.1222907821473,
+            1345.2366698844235
+          ]
+        },
+        "hit_rate": {
+          "median": 0.6693762077425849,
+          "min": 0.6438793879387938,
+          "max": 0.7070599771204445,
+          "by_round": [
+            0.6817591456815066,
+            0.6534783752960786,
+            0.658144311874481,
+            0.6875658810136189,
+            0.6707478783592645,
+            0.6438793879387938,
+            0.6762074357192495,
+            0.6680045371259052,
+            0.6616750827093854,
+            0.7070599771204445
+          ]
+        },
+        "reads_skipping_cache_on_redis_error": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0,
+          "by_round": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "clears_per_second": {
+          "median": 119.8922709729718,
+          "min": 116.6994059491982,
+          "max": 138.30674667605368,
+          "by_round": [
+            138.30674667605368,
+            117.07833558723269,
+            118.07610998405374,
+            120.05251998615209,
+            116.6994059491982,
+            121.4237987156293,
+            117.20481296472919,
+            123.05021745187132,
+            119.73202195979151,
+            122.72544759588438
+          ]
+        }
+      }
+    },
+    "seat-list-cache-on-b1": {
+      "rounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "sources": [
+        "results/final/20261227T013027Z-seat-list-cache-on-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T013204Z-seat-list-cache-on-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T013552Z-seat-list-cache-on-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T013729Z-seat-list-cache-on-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T013907Z-seat-list-cache-on-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T014044Z-seat-list-cache-on-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T014431Z-seat-list-cache-on-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T014609Z-seat-list-cache-on-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T014746Z-seat-list-cache-on-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T014923Z-seat-list-cache-on-b1-u50-s500-w4-p10.json"
+      ],
+      "numbers": {
+        "p50_reads_ms": {
+          "median": 24.9127255,
+          "min": 17.577127,
+          "max": 27.3906365,
+          "by_round": [
+            17.577127,
+            27.3906365,
+            25.396105,
+            25.8009595,
+            24.982854,
+            24.842596999999998,
+            25.451181,
+            23.978146,
+            20.902386,
+            24.61071
+          ]
+        },
+        "p95_reads_ms": {
+          "median": 78.20472939999998,
+          "min": 70.71907539999995,
+          "max": 87.68347229999995,
+          "by_round": [
+            70.71907539999995,
+            87.68347229999995,
+            79.75463909999999,
+            76.03169784999979,
+            79.639119,
+            75.45051050000001,
+            76.81098539999988,
+            78.56237759999996,
+            81.67077425,
+            77.84708119999999
+          ]
+        },
+        "p50_bookings_ms": {
+          "median": 47.8480625,
+          "min": 34.436763,
+          "max": 52.456907,
+          "by_round": [
+            34.436763,
+            52.456907,
+            47.373927,
+            48.055971,
+            46.58605,
+            48.137764,
+            47.640153999999995,
+            49.362236,
+            42.221965499999996,
+            51.4183955
+          ]
+        },
+        "p95_bookings_ms": {
+          "median": 90.33169434999999,
+          "min": 81.3859955,
+          "max": 110.88775785,
+          "by_round": [
+            90.59806619999998,
+            110.88775785,
+            94.18129139999999,
+            90.0653225,
+            84.49994269999999,
+            85.539666,
+            81.3859955,
+            90.713073,
+            96.40398524999999,
+            88.31894284999998
+          ]
+        },
+        "requests_per_second": {
+          "median": 1444.4046170869315,
+          "min": 1320.3306178628575,
+          "max": 1980.6493774966489,
+          "by_round": [
+            1980.6493774966489,
+            1320.3306178628575,
+            1440.760507895483,
+            1397.6250863961895,
+            1448.04872627838,
+            1431.4595222827268,
+            1406.5723639292553,
+            1576.1060525168323,
+            1672.5404575697019,
+            1543.1451462673667
+          ]
+        },
+        "hit_rate": {
+          "median": 0.7500365060955004,
+          "min": 0.7199839720238963,
+          "max": 0.8430132407764495,
+          "by_round": [
+            0.8430132407764495,
+            0.7554713479235945,
+            0.7325383907720614,
+            0.7199839720238963,
+            0.7446016642674064,
+            0.72312784738041,
+            0.7218945616383833,
+            0.788353972000388,
+            0.82501220703125,
+            0.7794442430035929
+          ]
+        },
+        "reads_skipping_cache_on_redis_error": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0,
+          "by_round": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "clears_per_second": {
+          "median": 29.048373727582728,
+          "min": 26.27603100451768,
+          "max": 39.428323251161714,
+          "by_round": [
+            39.428323251161714,
+            27.88480696292625,
+            32.58602061708556,
+            26.27603100451768,
+            27.14000024445956,
+            28.07175139656963,
+            27.543649824007552,
+            31.95146891386673,
+            35.56896074640465,
+            30.024996058595825
+          ]
+        }
+      }
+    },
+    "seat-list-cache-off-b5": {
+      "rounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "sources": [
+        "results/final/20261227T013100Z-seat-list-cache-off-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T013237Z-seat-list-cache-off-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T013414Z-seat-list-cache-off-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T013802Z-seat-list-cache-off-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T013940Z-seat-list-cache-off-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T014117Z-seat-list-cache-off-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T014254Z-seat-list-cache-off-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T014641Z-seat-list-cache-off-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T014819Z-seat-list-cache-off-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T014956Z-seat-list-cache-off-b5-u50-s500-w4-p10.json"
+      ],
+      "numbers": {
+        "p50_reads_ms": {
+          "median": 54.8750905,
+          "min": 53.181401,
+          "max": 57.792544,
+          "by_round": [
+            56.8258305,
+            55.629464,
+            57.792544,
+            54.842683,
+            54.907498,
+            54.407276,
+            54.361009,
+            54.837828,
+            56.666174,
+            53.181401
+          ]
+        },
+        "p95_reads_ms": {
+          "median": 100.0556575,
+          "min": 92.7099934,
+          "max": 127.90189789999988,
+          "by_round": [
+            97.920587,
+            95.32095799999999,
+            102.19072800000001,
+            127.90189789999988,
+            107.5031236,
+            124.77819939999999,
+            95.26254649999994,
+            92.7099934,
+            105.6130763499999,
+            93.90377729999999
+          ]
+        },
+        "p50_bookings_ms": {
+          "median": 59.4365155,
+          "min": 55.226306,
+          "max": 62.275303,
+          "by_round": [
+            61.645394,
+            60.255782499999995,
+            62.275303,
+            59.064016,
+            59.291175499999994,
+            55.226306,
+            58.817059,
+            59.5818555,
+            60.555267,
+            57.6532755
+          ]
+        },
+        "p95_bookings_ms": {
+          "median": 105.2136793,
+          "min": 96.6584908,
+          "max": 133.61954999999998,
+          "by_round": [
+            104.6246556,
+            101.75736174999997,
+            105.802703,
+            133.61954999999998,
+            111.54223845,
+            132.2538484,
+            100.39228189999997,
+            96.6584908,
+            112.2393854,
+            100.17219175
+          ]
+        },
+        "requests_per_second": {
+          "median": 812.18321870129,
+          "min": 796.8862926487413,
+          "max": 823.5726386579162,
+          "by_round": [
+            798.0027228792965,
+            801.8942411945355,
+            796.8862926487413,
+            814.8780332513749,
+            810.1059495515321,
+            823.5726386579162,
+            812.8786536360842,
+            811.4877837664958,
+            820.2379716661101,
+            817.574620775168
+          ]
+        },
+        "clears_per_second": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "by_round": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "seat-list-cache-off-b1": {
+      "rounds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "sources": [
+        "results/final/20261227T013132Z-seat-list-cache-off-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T013309Z-seat-list-cache-off-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T013446Z-seat-list-cache-off-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T013624Z-seat-list-cache-off-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T014012Z-seat-list-cache-off-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T014149Z-seat-list-cache-off-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T014327Z-seat-list-cache-off-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T014504Z-seat-list-cache-off-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T014851Z-seat-list-cache-off-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T015028Z-seat-list-cache-off-b1-u50-s500-w4-p10.json"
+      ],
+      "numbers": {
+        "p50_reads_ms": {
+          "median": 54.763487,
+          "min": 51.388757,
+          "max": 66.62195700000001,
+          "by_round": [
+            54.704636,
+            66.62195700000001,
+            54.822338,
+            52.092619,
+            54.1631965,
+            51.388757,
+            52.716961,
+            55.144792,
+            56.451608,
+            56.621346
+          ]
+        },
+        "p95_reads_ms": {
+          "median": 135.37604334999997,
+          "min": 98.22701,
+          "max": 149.5292579,
+          "by_round": [
+            102.20210399999999,
+            133.3627851,
+            149.5292579,
+            149.45414895,
+            136.96766969999996,
+            143.50958819999997,
+            139.520985,
+            133.784417,
+            121.01721749999994,
+            98.22701
+          ]
+        },
+        "p50_bookings_ms": {
+          "median": 62.2277565,
+          "min": 49.959658000000005,
+          "max": 76.977667,
+          "by_round": [
+            63.292271,
+            76.977667,
+            67.381849,
+            53.702726,
+            61.398155,
+            57.502863000000005,
+            49.959658000000005,
+            56.149442,
+            63.057358,
+            63.277519999999996
+          ]
+        },
+        "p95_bookings_ms": {
+          "median": 133.952398975,
+          "min": 107.05281500000001,
+          "max": 153.21076839999995,
+          "by_round": [
+            107.05281500000001,
+            151.09006349999999,
+            149.8684085,
+            153.21076839999995,
+            145.588787,
+            129.96451974999997,
+            137.9402782,
+            128.195922,
+            129.40160389999997,
+            111.12943215
+          ]
+        },
+        "requests_per_second": {
+          "median": 796.2053653702899,
+          "min": 727.1050188997435,
+          "max": 811.6973724287612,
+          "by_round": [
+            788.9844759348779,
+            727.1050188997435,
+            784.1090680827132,
+            811.6973724287612,
+            795.8365924689219,
+            797.2266146942791,
+            801.1715384221897,
+            810.641440548988,
+            796.5741382716578,
+            794.7438151162218
+          ]
+        },
+        "clears_per_second": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "by_round": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "setups": [
+        "naive-index-off",
+        "naive-index-on"
+      ],
+      "sources": [
+        "results/final/20261227T012510Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012519Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012556Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012538Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012615Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012624Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012633Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012642Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012719Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012701Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012738Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012747Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012756Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012806Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012850Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012831Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012909Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012918Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012927Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012936Z-naive-index-on-u200-s10-w4-p20.json"
+      ],
+      "numbers": {
+        "p50_201_ms": {
+          "rounds_won": {
+            "naive-index-off": 1,
+            "naive-index-on": 9
+          },
+          "verdict": "naive-index-on is faster"
+        },
+        "p95_201_ms": {
+          "rounds_won": {
+            "naive-index-off": 0,
+            "naive-index-on": 10
+          },
+          "verdict": "naive-index-on is faster"
+        },
+        "p50_409_ms": {
+          "rounds_won": {
+            "naive-index-off": 3,
+            "naive-index-on": 7
+          },
+          "verdict": "no clear difference"
+        },
+        "p95_409_ms": {
+          "rounds_won": {
+            "naive-index-off": 3,
+            "naive-index-on": 7
+          },
+          "verdict": "no clear difference"
+        }
+      }
+    },
+    {
+      "setups": [
+        "naive-index-off",
+        "locked-index-off"
+      ],
+      "sources": [
+        "results/final/20261227T012510Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012528Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012556Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012547Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012615Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012605Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012633Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012651Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012719Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012710Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012738Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012728Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012756Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012822Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012850Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012841Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012909Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012859Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012927Z-naive-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012945Z-locked-index-off-u200-s10-w4-p20.json"
+      ],
+      "numbers": {
+        "p50_201_ms": {
+          "rounds_won": {
+            "naive-index-off": 2,
+            "locked-index-off": 8
+          },
+          "verdict": "no clear difference"
+        },
+        "p95_201_ms": {
+          "rounds_won": {
+            "naive-index-off": 1,
+            "locked-index-off": 9
+          },
+          "verdict": "locked-index-off is faster"
+        },
+        "p50_409_ms": {
+          "rounds_won": {
+            "naive-index-off": 3,
+            "locked-index-off": 7
+          },
+          "verdict": "no clear difference"
+        },
+        "p95_409_ms": {
+          "rounds_won": {
+            "naive-index-off": 3,
+            "locked-index-off": 7
+          },
+          "verdict": "no clear difference"
+        }
+      }
+    },
+    {
+      "setups": [
+        "naive-index-on",
+        "locked-index-off"
+      ],
+      "sources": [
+        "results/final/20261227T012519Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012528Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012538Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012547Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012624Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012605Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012642Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012651Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012701Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012710Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012747Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012728Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012806Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012822Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012831Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012841Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012918Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012859Z-locked-index-off-u200-s10-w4-p20.json",
+        "results/final/20261227T012936Z-naive-index-on-u200-s10-w4-p20.json",
+        "results/final/20261227T012945Z-locked-index-off-u200-s10-w4-p20.json"
+      ],
+      "numbers": {
+        "p50_201_ms": {
+          "rounds_won": {
+            "naive-index-on": 5,
+            "locked-index-off": 5
+          },
+          "verdict": "no clear difference"
+        },
+        "p95_201_ms": {
+          "rounds_won": {
+            "naive-index-on": 5,
+            "locked-index-off": 5
+          },
+          "verdict": "no clear difference"
+        },
+        "p50_409_ms": {
+          "rounds_won": {
+            "naive-index-on": 5,
+            "locked-index-off": 5
+          },
+          "verdict": "no clear difference"
+        },
+        "p95_409_ms": {
+          "rounds_won": {
+            "naive-index-on": 5,
+            "locked-index-off": 5
+          },
+          "verdict": "no clear difference"
+        }
+      }
+    },
+    {
+      "setups": [
+        "seat-list-cache-on-b5",
+        "seat-list-cache-off-b5"
+      ],
+      "sources": [
+        "results/final/20261227T012954Z-seat-list-cache-on-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T013100Z-seat-list-cache-off-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T013342Z-seat-list-cache-on-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T013237Z-seat-list-cache-off-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T013519Z-seat-list-cache-on-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T013414Z-seat-list-cache-off-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T013656Z-seat-list-cache-on-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T013802Z-seat-list-cache-off-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T013834Z-seat-list-cache-on-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T013940Z-seat-list-cache-off-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T014222Z-seat-list-cache-on-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T014117Z-seat-list-cache-off-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T014359Z-seat-list-cache-on-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T014254Z-seat-list-cache-off-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T014536Z-seat-list-cache-on-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T014641Z-seat-list-cache-off-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T014714Z-seat-list-cache-on-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T014819Z-seat-list-cache-off-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T015101Z-seat-list-cache-on-b5-u50-s500-w4-p10.json",
+        "results/final/20261227T014956Z-seat-list-cache-off-b5-u50-s500-w4-p10.json"
+      ],
+      "numbers": {
+        "p50_reads_ms": {
+          "rounds_won": {
+            "seat-list-cache-on-b5": 10,
+            "seat-list-cache-off-b5": 0
+          },
+          "verdict": "seat-list-cache-on-b5 is faster"
+        },
+        "p95_reads_ms": {
+          "rounds_won": {
+            "seat-list-cache-on-b5": 10,
+            "seat-list-cache-off-b5": 0
+          },
+          "verdict": "seat-list-cache-on-b5 is faster"
+        },
+        "p50_bookings_ms": {
+          "rounds_won": {
+            "seat-list-cache-on-b5": 10,
+            "seat-list-cache-off-b5": 0
+          },
+          "verdict": "seat-list-cache-on-b5 is faster"
+        },
+        "p95_bookings_ms": {
+          "rounds_won": {
+            "seat-list-cache-on-b5": 7,
+            "seat-list-cache-off-b5": 3
+          },
+          "verdict": "no clear difference"
+        },
+        "requests_per_second": {
+          "rounds_won": {
+            "seat-list-cache-on-b5": 10,
+            "seat-list-cache-off-b5": 0
+          },
+          "verdict": "seat-list-cache-on-b5 is faster"
+        }
+      }
+    },
+    {
+      "setups": [
+        "seat-list-cache-on-b1",
+        "seat-list-cache-off-b1"
+      ],
+      "sources": [
+        "results/final/20261227T013027Z-seat-list-cache-on-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T013132Z-seat-list-cache-off-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T013204Z-seat-list-cache-on-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T013309Z-seat-list-cache-off-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T013552Z-seat-list-cache-on-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T013446Z-seat-list-cache-off-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T013729Z-seat-list-cache-on-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T013624Z-seat-list-cache-off-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T013907Z-seat-list-cache-on-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T014012Z-seat-list-cache-off-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T014044Z-seat-list-cache-on-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T014149Z-seat-list-cache-off-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T014431Z-seat-list-cache-on-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T014327Z-seat-list-cache-off-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T014609Z-seat-list-cache-on-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T014504Z-seat-list-cache-off-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T014746Z-seat-list-cache-on-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T014851Z-seat-list-cache-off-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T014923Z-seat-list-cache-on-b1-u50-s500-w4-p10.json",
+        "results/final/20261227T015028Z-seat-list-cache-off-b1-u50-s500-w4-p10.json"
+      ],
+      "numbers": {
+        "p50_reads_ms": {
+          "rounds_won": {
+            "seat-list-cache-on-b1": 10,
+            "seat-list-cache-off-b1": 0
+          },
+          "verdict": "seat-list-cache-on-b1 is faster"
+        },
+        "p95_reads_ms": {
+          "rounds_won": {
+            "seat-list-cache-on-b1": 10,
+            "seat-list-cache-off-b1": 0
+          },
+          "verdict": "seat-list-cache-on-b1 is faster"
+        },
+        "p50_bookings_ms": {
+          "rounds_won": {
+            "seat-list-cache-on-b1": 10,
+            "seat-list-cache-off-b1": 0
+          },
+          "verdict": "seat-list-cache-on-b1 is faster"
+        },
+        "p95_bookings_ms": {
+          "rounds_won": {
+            "seat-list-cache-on-b1": 10,
+            "seat-list-cache-off-b1": 0
+          },
+          "verdict": "seat-list-cache-on-b1 is faster"
+        },
+        "requests_per_second": {
+          "rounds_won": {
+            "seat-list-cache-on-b1": 10,
+            "seat-list-cache-off-b1": 0
+          },
+          "verdict": "seat-list-cache-on-b1 is faster"
+        }
+      }
+    }
+  ]
+}

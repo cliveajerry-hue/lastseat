@@ -1,0 +1,72 @@
+{
+  "label": "FINAL",
+  "started_at": "2026-12-27T01:46:41.914498+00:00",
+  "valid": true,
+  "problems": [],
+  "active_bookings": 0,
+  "double_booked_seats": 0,
+  "extra_bookings": 0,
+  "errors": 0,
+  "timeouts": 0,
+  "whole_run_booked": 982,
+  "whole_run_cancelled": 982,
+  "measured_seconds": 20.060684,
+  "requests": 16279,
+  "requests_per_second": 811.4877837664958,
+  "responses_by_status": {
+    "reads": {
+      "200": 14725
+    },
+    "bookings": {
+      "201": 774,
+      "409": 6
+    },
+    "cancels": {
+      "204": 774
+    }
+  },
+  "latency_ms": {
+    "reads": {
+      "count": 14725,
+      "p50": 54.837828,
+      "p95": 92.7099934
+    },
+    "bookings": {
+      "count": 780,
+      "p50": 59.5818555,
+      "p95": 96.6584908
+    },
+    "cancels": {
+      "count": 774,
+      "p50": 63.197937499999995,
+      "p95": 99.91857324999998
+    }
+  },
+  "cache": {
+    "hit_rate": null,
+    "clears_per_second": 0.0,
+    "read_results": {
+      "off": 14725
+    },
+    "write_results": {
+      "none": 1554
+    }
+  },
+  "settings": {
+    "scenario": "seat-list",
+    "users": 50,
+    "seats": 500,
+    "workers": 4,
+    "pool_size": 10,
+    "strategy": "locked",
+    "index": "on",
+    "seat_cache": "off",
+    "booking_percent": 5,
+    "seat_cache_ttl_seconds": 1.0,
+    "warmup_seconds": 5,
+    "measure_seconds": 20,
+    "max_connections": 100,
+    "commit": "66ede011c656ae0507b844551b9e2985887af515",
+    "k6_version": "k6 v2.4.0 (commit/dd9395906d, go1.27.3, linux/amd64)"
+  }
+}
