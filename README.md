@@ -35,6 +35,8 @@ The app uses both by default. The lock makes the decision and the index is the s
 
 The cache won all 10 rounds on these three numbers. Early DEV runs hinted at slower bookings with the cache on. The final runs did not show it. Booking p95 at 5% bookings had no clear difference.
 
+If Redis is down or slow, the API keeps working and reads the list from Postgres.
+
 ## How a hold and confirm work
 
 ```mermaid
@@ -107,7 +109,7 @@ Try the API at http://localhost:8000/docs. Only an admin can create events. Regi
 docker compose exec app python -m app.make_admin you@example.com
 ```
 
-Run the tests, which also recalculate `facts.json` from the raw files:
+Run the 99 tests, which also recalculate `facts.json` from the raw files:
 
 ```bash
 docker compose --profile test run --rm --build test
